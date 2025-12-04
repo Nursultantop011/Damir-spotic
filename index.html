@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBoost — урок дня</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        header {
+            background: #4A6CF7;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            background: white;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #4A6CF7;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #3c59d7;
+        }
+
+        .question {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .option {
+            display: block;
+            margin: 10px 0;
+            padding: 12px;
+            background: #e8e8e8;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #d4d4d4;
+        }
+
+        .correct {
+            background: #9df59d !important;
+        }
+
+        .wrong {
+            background: #ff9d9d !important;
+        }
+    </style>
+</head>
+<body>
+
+<header>SkillBoost — Урок дня</header>
+
+<div class="container" id="content">
+
+    <h2 id="lesson-title">Урок дня: Концентрация</h2>
+    <p id="lesson-text">
+        Чтобы повысить концентрацию, убери телефон с поля зрения.  
+        Наш мозг автоматически отвлекается на любые уведомления.  
+        Достаточно 20 минут без телефона, чтобы внимание значительно усилилось.  
+        Попробуй таймер Pomodoro — 20 минут работа, 5 минут отдых.
+    </p>
+
+    <a class="btn" onclick="startTest()">Перейти к тесту</a>
+</div>
+
+<script>
+function startTest() {
+    document.getElementById("content").innerHTML = `
+        <h2>Тест</h2>
+        <p class="question">Что помогает лучше концентрироваться?</p>
+
+        <div class="option" onclick="checkAnswer(this, true)">Убрать телефон с поля зрения</div>
+        <div class="option" onclick="checkAnswer(this, false)">Работать с включёнными уведомлениями</div>
+        <div class="option" onclick="checkAnswer(this, false)">Смотреть TikTok каждые 5 минут</div>
+    `;
+}
+
+function checkAnswer(element, correct) {
+    if (correct) {
+        element.classList.add("correct");
+        setTimeout(() => {
+            document.getElementById("content").innerHTML = `
+                <h2>Отлично!</h2>
+                <p>Ты прошёл урок дня 🎉</p>
+                <a class="btn" onclick="location.reload()">Пройти ещё раз</a>
+            `;
+        }, 700);
+    } else {
+        element.classList.add("wrong");
+    }
+}
+</script>
+
+</body>
+</html>
